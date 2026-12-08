@@ -38,6 +38,7 @@ from bluesky_weather_bot.channels.alert.mention_parsing import (
     extract_location, is_mention_trigger,
 )
 from bluesky_weather_bot.config.settings import Settings
+from bluesky_weather_bot.log_util import describe
 
 logger = logging.getLogger(__name__)
 
@@ -165,7 +166,7 @@ class JetstreamAlertChannel(AlertChannel):
                 except Exception as exc:
                     if self._stop_event.is_set():
                         break
-                    logger.warning("[jetstream] Connection error: %s — reconnecting", exc)
+                    logger.warning("[jetstream] Connection error: %s — reconnecting", describe(exc))
                 finally:
                     self._active_ws = None
                 if self._stop_event.is_set():

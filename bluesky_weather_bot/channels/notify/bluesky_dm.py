@@ -24,6 +24,7 @@ from bluesky_weather_bot.channels.notify.base import (
     NotificationPayload,
     NotificationResult,
 )
+from bluesky_weather_bot.log_util import describe
 
 logger = logging.getLogger(__name__)
 
@@ -98,7 +99,7 @@ class BlueskyDMNotifyChannel(NotificationChannel):
                 if i < len(messages) - 1:
                     time.sleep(INTER_MSG_DELAY)
             except Exception as exc:
-                logger.error("[bluesky_dm] Failed on message %d: %s", i, exc)
+                logger.error("[bluesky_dm] Failed on message %d: %s", i, describe(exc))
                 return NotificationResult(
                     success=sent_any, channel=self.CHANNEL_NAME,
                     error=str(exc),
@@ -124,7 +125,7 @@ class BlueskyDMNotifyChannel(NotificationChannel):
             logger.error("[bluesky_dm] atproto not installed: pip install atproto")
             return False
         except Exception as exc:
-            logger.error("[bluesky_dm] Login failed: %s", exc)
+            logger.error("[bluesky_dm] Login failed: %s", describe(exc))
             return False
 
     def _get_or_create_convo(self, handle: str) -> Optional[str]:
@@ -138,7 +139,7 @@ class BlueskyDMNotifyChannel(NotificationChannel):
             )
             return getattr(getattr(resp, "convo", None), "id", None)
         except Exception as exc:
-            logger.error("[bluesky_dm] Could not get/create convo with %s: %s", handle, exc)
+            logger.error("[bluesky_dm] Could not get/create convo with %s: %s", handle, describe(exc))
             return None
 
     def _send_message(self, convo_id: str, text: str) -> None:

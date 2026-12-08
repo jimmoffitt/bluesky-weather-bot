@@ -24,6 +24,7 @@ import logging
 from typing import Optional
 
 from bluesky_weather_bot.weather.models import ResolvedLocation
+from bluesky_weather_bot.log_util import describe
 
 logger = logging.getLogger(__name__)
 
@@ -317,7 +318,7 @@ class LocationResolver:
                     zip_code=zip_code,
                 )
         except Exception as e:
-            logger.warning("Reverse geocode failed for (%s, %s): %s", lat, lon, e)
+            logger.warning("Reverse geocode failed for (%s, %s): %s", lat, lon, describe(e))
 
         # --- 3. Bare coordinate fallback ---
         return ResolvedLocation(

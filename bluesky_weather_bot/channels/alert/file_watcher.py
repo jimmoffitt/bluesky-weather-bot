@@ -38,6 +38,7 @@ import yaml
 
 from bluesky_weather_bot.channels.alert.base import AlertChannel, AlertRequest, extract_directives
 from bluesky_weather_bot.config.settings import Settings
+from bluesky_weather_bot.log_util import describe
 
 logger = logging.getLogger(__name__)
 
@@ -125,7 +126,7 @@ class FileWatcherAlertChannel(AlertChannel):
         try:
             request = self._parse_file(path)
         except Exception as exc:
-            logger.error("[file] Parse error in %s: %s", path.name, exc)
+            logger.error("[file] Parse error in %s: %s", path.name, describe(exc))
             self._move(path, self._errors)
             return
 

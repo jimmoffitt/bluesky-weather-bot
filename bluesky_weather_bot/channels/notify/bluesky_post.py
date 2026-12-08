@@ -20,6 +20,7 @@ from bluesky_weather_bot.channels.notify.base import (
     NotificationPayload,
     NotificationResult,
 )
+from bluesky_weather_bot.log_util import describe
 
 logger = logging.getLogger(__name__)
 
@@ -128,7 +129,7 @@ class BlueskyPostNotifyChannel(NotificationChannel):
                     time.sleep(INTER_POST_DELAY)
 
             except Exception as exc:
-                logger.error("[bluesky_post] Failed on post %d: %s", i, exc)
+                logger.error("[bluesky_post] Failed on post %d: %s", i, describe(exc))
                 return NotificationResult(
                     success=False, channel=self.CHANNEL_NAME,
                     post_uri=root_uri,
@@ -158,7 +159,7 @@ class BlueskyPostNotifyChannel(NotificationChannel):
             logger.error("[bluesky_post] atproto not installed: pip install atproto")
             return False
         except Exception as exc:
-            logger.error("[bluesky_post] Login failed: %s", exc)
+            logger.error("[bluesky_post] Login failed: %s", describe(exc))
             return False
 
     def _post(
@@ -222,5 +223,5 @@ class BlueskyPostNotifyChannel(NotificationChannel):
             logger.info("[bluesky_post] Image post sent: %s (%d image(s))", uri, len(images))
             return NotificationResult(success=True, channel=self.CHANNEL_NAME, post_uri=uri)
         except Exception as exc:
-            logger.error("[bluesky_post] Image post failed: %s", exc)
+            logger.error("[bluesky_post] Image post failed: %s", describe(exc))
             return NotificationResult(success=False, channel=self.CHANNEL_NAME, error=str(exc))

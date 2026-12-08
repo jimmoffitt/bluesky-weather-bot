@@ -27,6 +27,7 @@ from bluesky_weather_bot.channels.alert.mention_parsing import (
     extract_location, is_mention_trigger,
 )
 from bluesky_weather_bot.config.settings import Settings
+from bluesky_weather_bot.log_util import describe
 
 logger = logging.getLogger(__name__)
 
@@ -227,7 +228,7 @@ class FirehoseAlertChannel(AlertChannel):
             except Exception as exc:
                 if self._stop_event.is_set():
                     break
-                logger.warning("[firehose] Reconnecting after error: %s", exc)
+                logger.warning("[firehose] Reconnecting after error: %s", describe(exc))
             else:
                 if self._stop_event.is_set():
                     break
@@ -256,7 +257,7 @@ class FirehoseAlertChannel(AlertChannel):
                 logger.info("[firehose] Bot DID resolved: %s", did)
                 return did
         except Exception as exc:
-            logger.warning("[firehose] Could not resolve bot DID: %s", exc)
+            logger.warning("[firehose] Could not resolve bot DID: %s", describe(exc))
             return None
 
     def _is_trigger(self, text: str) -> bool:

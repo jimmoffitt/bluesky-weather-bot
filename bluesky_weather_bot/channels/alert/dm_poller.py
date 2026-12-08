@@ -32,6 +32,7 @@ from typing import Optional
 
 from bluesky_weather_bot.channels.alert.base import AlertChannel, AlertRequest, extract_directives
 from bluesky_weather_bot.config.settings import Settings
+from bluesky_weather_bot.log_util import describe
 
 logger = logging.getLogger(__name__)
 
@@ -108,7 +109,7 @@ class DMAlertChannel(AlertChannel):
             try:
                 self._check_dms()
             except Exception as exc:
-                logger.warning("[dm] Error during poll: %s", exc)
+                logger.warning("[dm] Error during poll: %s", describe(exc))
                 if "auth" in str(exc).lower() or "expired" in str(exc).lower():
                     self._login()
             self._stop_event.wait(timeout=self._poll_interval)
@@ -127,7 +128,7 @@ class DMAlertChannel(AlertChannel):
             logger.error("[dm] atproto not installed: pip install atproto")
             self._stop_event.set()
         except Exception as exc:
-            logger.error("[dm] Login failed: %s", exc)
+            logger.error("[dm] Login failed: %s", describe(exc))
 
     def _check_dms(self) -> None:
         """
@@ -158,7 +159,7 @@ class DMAlertChannel(AlertChannel):
             )
             content = raw.content if isinstance(raw.content, dict) else {}
         except Exception as exc:
-            logger.warning("[dm] get_log failed: %s", exc)
+            logger.warning("[dm] get_log failed: %s", describe(exc))
             if self._cursor_unproven:
                 # A saved cursor may be too old for the server to honor;
                 # don't let it wedge the poller — restart from "now".

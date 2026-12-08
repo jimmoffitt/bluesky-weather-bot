@@ -33,6 +33,7 @@ from bluesky_weather_bot.weather.models import (
     ResolvedLocation,
     wmo_description,
 )
+from bluesky_weather_bot.log_util import describe
 
 logger = logging.getLogger(__name__)
 
@@ -96,7 +97,7 @@ class WeatherClient:
                 # already returns an empty HistoricalComparison when
                 # "daily" is missing from data, so simply not setting it
                 # degrades gracefully with no further change needed.
-                logger.warning("Historical archive fetch failed, omitting from reply: %s", exc)
+                logger.warning("Historical archive fetch failed, omitting from reply: %s", describe(exc))
 
         location = ResolvedLocation(
             lat=lat, lon=lon, display_name="", timezone=timezone
@@ -399,7 +400,7 @@ class WeatherClient:
         try:
             data   = self._get_archive(params)
         except Exception as e:
-            logger.warning("fetch_this_day_history failed: %s", e)
+            logger.warning("fetch_this_day_history failed: %s", describe(e))
             return []
 
         daily   = data.get("daily", {})
