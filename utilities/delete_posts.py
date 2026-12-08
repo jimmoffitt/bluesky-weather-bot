@@ -68,11 +68,11 @@ def _login(handle: str, password: str):
     """Authenticates and returns an atproto Client. Exits the process on
     missing dependency (atproto not installed)."""
     try:
-        from atproto import Client
+        from bluesky_weather_bot.bsky_client import make_client
     except ImportError:
         print("ERROR: atproto not installed — pip install atproto", file=sys.stderr)
         sys.exit(1)
-    client = Client()
+    client = make_client()
     client.login(handle, password)
     return client
 

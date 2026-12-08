@@ -149,8 +149,8 @@ class BlueskyPostNotifyChannel(NotificationChannel):
         """Authenticates and sets up the client. Called once from __init__
         and again lazily by send() if the client was never set up."""
         try:
-            from atproto import Client
-            self._client = Client()
+            from bluesky_weather_bot.bsky_client import make_client
+            self._client = make_client()
             self._client.login(self._handle, self._app_password)
             logger.info("[bluesky_post] Authenticated as %s", self._handle)
             return True

@@ -117,8 +117,8 @@ class DMAlertChannel(AlertChannel):
         """Authenticates and sets up the chat-proxy client used for all
         DM operations. On failure, logs the error and lets the next poll retry."""
         try:
-            from atproto import Client
-            self._client = Client()
+            from bluesky_weather_bot.bsky_client import make_client
+            self._client = make_client()
             self._client.login(self._handle, self._app_password)
             self._own_did = self._client.me.did
             self._chat_client = self._client.with_bsky_chat_proxy()

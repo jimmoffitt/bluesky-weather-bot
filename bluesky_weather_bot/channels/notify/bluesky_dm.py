@@ -114,8 +114,8 @@ class BlueskyDMNotifyChannel(NotificationChannel):
         """Authenticates and sets up the chat-proxy client. Called once from
         __init__ and again lazily by send() if the client was never set up."""
         try:
-            from atproto import Client
-            self._client = Client()
+            from bluesky_weather_bot.bsky_client import make_client
+            self._client = make_client()
             self._client.login(self._handle, self._app_password)
             self._chat_client = self._client.with_bsky_chat_proxy()
             logger.info("[bluesky_dm] Authenticated as %s", self._handle)
